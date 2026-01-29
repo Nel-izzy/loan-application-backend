@@ -245,8 +245,16 @@ Content-Type: application/json
 POST /api/auth/login
 Content-Type: application/json
 
+ ***Regular User***
+
 {
   "email": "john.doe@example.com",
+  "password": "password123"
+}
+
+ ***Admin User***
+{
+  "email": "system.admin@example.com",
   "password": "password123"
 }
 ```
