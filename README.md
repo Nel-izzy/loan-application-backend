@@ -116,9 +116,6 @@ npm install
 
 ### 3. Set Up Environment Variables
 
-```bash
-cp .env.example .env
-```
 
 Edit `.env` with your configuration:
 
@@ -133,7 +130,7 @@ MONGODB_URI=mongodb://localhost:27017/loan-application-backend
 
 # JWT Configuration
 JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
-JWT_EXPIRE=7d
+JWT_EXPIRE=indicate time like 7d or 6h
 
 # Rate Limiting
 RATE_LIMIT_WINDOW_MS=900000

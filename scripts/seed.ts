@@ -8,7 +8,7 @@ dotenv.config();
 const seedData = async () => {
   try {
     // Connect to MongoDB
-    const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/credpal_assessment';
+    const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/loan_application_backend';
     await mongoose.connect(mongoURI);
     console.log('✅ Connected to MongoDB');
 
@@ -20,7 +20,7 @@ const seedData = async () => {
     // Create test users
     const users = await User.create([
       {
-        email: 'admin@credpal.com',
+        email: 'admin@example.com',
         password: 'admin123',
         firstName: 'Admin',
         lastName: 'User',
