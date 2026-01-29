@@ -50,7 +50,7 @@ app.use('/api/', limiter);
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
-    message: 'CredPal Backend Assessment API',
+    message: 'Loan Application Backend API',
     version: '1.0.0',
     endpoints: {
       auth: '/api/auth',

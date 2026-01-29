@@ -1,15 +1,12 @@
-version: '3.8'
-
 services:
-  # MongoDB Database
   mongodb:
     image: mongo:7.0
-    container_name: credpal_mongodb
+    container_name: loan_application_backend_db
     restart: unless-stopped
     ports:
-      - '27017:27017'
+      - "27017:27017"
     environment:
-      MONGO_INITDB_DATABASE: credpal_assessment
+      MONGO_INITDB_DATABASE: loan_application_backend
     volumes:
       - mongodb_data:/data/db
     healthcheck:
@@ -18,21 +15,16 @@ services:
       timeout: 5s
       retries: 5
 
-  # Backend API
   api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: credpal_api
+    container_name: loan_application_backend_api
     restart: unless-stopped
     ports:
-      - '5000:5000'
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      MONGODB_URI: mongodb://mongodb:27017/credpal_assessment
-      JWT_SECRET: your_super_secret_jwt_key_change_this_in_production
-      JWT_EXPIRE: 7d
+      - "5000:5000"
+    env_file:
+      - .env
     depends_on:
       mongodb:
         condition: service_healthy

@@ -18,7 +18,7 @@ const startServer = async (): Promise<void> => {
       console.log(`
 ╔═══════════════════════════════════════════════════════════╗
 ║                                                           ║
-║   🚀 CredPal Backend Assessment API                      ║
+║   🚀 Loan Application Backend API                        ║
 ║                                                           ║
 ║   Server running on port: ${PORT}                          ║
 ║   Environment: ${process.env.NODE_ENV || 'development'}                    ║
